@@ -1,0 +1,11 @@
+{
+  "name": "intelligent-queue",
+  "private": true,
+  "scripts": {
+    "db": "docker compose up -d",
+    "setup": "npm run db && npm --prefix backend run db:setup && npm --prefix backend run db:seed",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "test": "npm --prefix backend test"
+  }
+}

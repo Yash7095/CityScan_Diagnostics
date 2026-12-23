@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    container_name: intelligent-queue-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: queue
+      POSTGRES_PASSWORD: queue
+      POSTGRES_DB: intelligent_queue
+    ports:
+      - "5432:5432"
+    volumes:
+      - queue_data:/var/lib/postgresql/data
+
+volumes:
+  queue_data:
